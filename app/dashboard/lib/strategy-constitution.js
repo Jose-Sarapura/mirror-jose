@@ -1,9 +1,10 @@
 export const STRATEGY_CONSTITUTION = {
-  version: '1.5',
-  adoptedAt: '2026-10-23',
+  version: '1.6',
+  adoptedAt: '2026-12-11',
   reviewCadence: 'Mensual + por evento material + al cruzar un hito patrimonial',
   principles: [
     'La estrategia no se mantiene por inercia: activos, porcentajes y riesgos deben volver a justificarse.',
+    'Alcance estratégico: Mirror calcula etapas patrimoniales, metas, pesos, aportes y rebalanceos exclusivamente sobre la cartera Racional. BTC y ETH quedan fuera de estos cálculos.'
     'Survival Gate antes de retorno: ningún activo o candidato compensa una fragilidad estructural de balance, solvencia, caja o capacidad de sobrevivir un escenario adverso.',
     'Forward Return es una señal prospectiva relativa, no una promesa de rentabilidad: combina valoración, calidad y vigencia de tesis para decidir si el capital nuevo sigue teniendo sentido.',
     'Valuation Trim no vende solo porque el precio subió: una valoración extrema habilita vigilancia o reducción únicamente con ganancia, riesgo menos favorable y destino del capital definido.',
@@ -25,7 +26,7 @@ export const STRATEGY_CONSTITUTION = {
     'Si la tesis del activo sigue vigente después de reducirlo, Mirror debe dejar registrada una condición de reentrada para evitar quedar fuera por miedo.',
     'Los hitos patrimoniales activan una revisión obligatoria de riesgo, concentración y necesidad de activos defensivos.',
     'Cruzar un hito no genera una venta automática: cambia la prioridad entre crecimiento y protección del patrimonio.',
-    'BTC y ETH permanecen fuera del 60/20/15/5 y se gestionan con sus motores especializados de riesgo y protección.',
+    'BTC y ETH permanecen fuera del 60/20/15/5, no reciben nuevo capital desde Mirror y se consideran posiciones temporales. Su eventual salida tendrá como destino previsto Racional cuando se cumpla la condición de salida definida por el usuario; Mirror no fija automáticamente precio ni fecha.'
   ],
   decisionControls: {
     survivalGate: 'Primero sobrevivir: balance, solvencia, caja, calidad y resiliencia deben aprobar antes de discutir upside.',
@@ -34,6 +35,7 @@ export const STRATEGY_CONSTITUTION = {
     afterTaxRotation: 'Toda rotación debe comparar el patrimonio neto esperado después de impuestos y costos, incluyendo ventajas como Art. 107 cuando correspondan.',
   },
   accumulationMode: {
+    scope: 'Racional solamente',
     minCLP: 0,
     maxCLP: 100000000,
     baselineAssets: ['VOO', 'SMH', 'CFIETFGE', 'BCH'],

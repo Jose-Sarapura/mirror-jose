@@ -99,7 +99,7 @@ export default function DashboardPage() {
   const goalCLP = Number(settings.goalCLP || MIRROR_DEFAULTS.goalCLP);
   const monthlyContributionCLP = Number(settings.monthlyContributionCLP || MIRROR_DEFAULTS.monthlyContributionCLP);
   const health = allocationHealth(portfolio.assets);
-  const goalProgress = Math.min(100, (portfolio.totalInvestedCLP / goalCLP) * 100);
+  const goalProgress = Math.min(100, (portfolio.investedCLP / goalCLP) * 100);
   const projectedGoalYear = estimateGoalYear({
     initialCLP: portfolio.totalCLP,
     monthlyCLP: monthlyContributionCLP,
@@ -131,13 +131,13 @@ export default function DashboardPage() {
                 <span className={styles.liveDot} />
                 <span>{marketState === 'REGULAR' ? 'Mercado abierto' : 'Valores actualizados'}</span>
               </div>
-              <p>Patrimonio total invertido</p>
-              <h2>{clp.format(portfolio.totalInvestedCLP)}</h2>
+              <p>Patrimonio estratégico Racional</p>
+              <h2>{clp.format(portfolio.investedCLP)}</h2>
               <div className={styles.heroReturns}>
-                <span className={portfolio.totalInvestedDayChangeCLP >= 0 ? styles.positiveBadge : styles.negativeBadge}>
-                  {percentage(portfolio.totalInvestedDayChangePct)} 24 h · {clp.format(portfolio.totalInvestedDayChangeCLP)}
+                <span className={portfolio.dayChangeCLP >= 0 ? styles.positiveBadge : styles.negativeBadge}>
+                  {percentage(portfolio.dayChangePct)} 24 h · {clp.format(portfolio.dayChangeCLP)}
                 </span>
-                <span>Rentabilidad total <strong className={portfolio.totalInvestedReturnCLP >= 0 ? styles.positive : styles.negative}>{percentage(portfolio.totalInvestedReturnPct)}</strong></span>
+                <span>Rentabilidad total <strong className={portfolio.totalReturnCLP >= 0 ? styles.positive : styles.negative}>{percentage(portfolio.totalReturnPct)}</strong></span>
               </div>
             </div>
 
@@ -148,7 +148,7 @@ export default function DashboardPage() {
               <div>
                 <span>Meta patrimonial</span>
                 <strong>{clp.format(goalCLP)}</strong>
-                <small>Faltan {clp.format(Math.max(0, goalCLP - portfolio.totalInvestedCLP))}</small>
+                <small>Faltan {clp.format(Math.max(0, goalCLP - portfolio.investedCLP))}</small>
               </div>
             </div>
           </section>
@@ -157,28 +157,28 @@ export default function DashboardPage() {
             <article>
               <span>Racional · Cartera principal</span>
               <strong>{clp.format(portfolio.investedCLP)}</strong>
-              <small>{portfolio.racionalWeightTotalInvested.toFixed(1)}% del total · objetivo interno 60/20/15/5</small>
+              <small>100% del patrimonio estratégico · objetivo interno 60/20/15/5</small>
             </article>
             <article>
               <span>Buda · Cripto</span>
               <strong>{clp.format(portfolio.cryptoInvestedCLP)}</strong>
-              <small>{portfolio.budaWeightTotalInvested.toFixed(1)}% del total · BTC + ETH</small>
+              <small>Temporal · fuera del motor estratégico y de las metas</small>
             </article>
             <article>
               <span>Bitcoin</span>
               <strong>{btc ? clp.format(btc.valueCLP) : '—'}</strong>
-              <small>{btc ? `${btc.weightWithinCrypto.toFixed(1)}% de Buda · ${btc.weightTotalInvested.toFixed(1)}% total` : 'Sin datos'}</small>
+              <small>{btc ? `${btc.weightWithinCrypto.toFixed(1)}% de Buda · posición temporal` : 'Sin datos'}</small>
             </article>
             <article>
               <span>Ethereum</span>
               <strong>{eth ? clp.format(eth.valueCLP) : '—'}</strong>
-              <small>{eth ? `${eth.weightWithinCrypto.toFixed(1)}% de Buda · ${eth.weightTotalInvested.toFixed(1)}% total` : 'Sin datos'}</small>
+              <small>{eth ? `${eth.weightWithinCrypto.toFixed(1)}% de Buda · posición temporal` : 'Sin datos'}</small>
             </article>
           </section>
 
           <section className={styles.milestoneStrip}>
             {freedomMilestones.map((milestone) => {
-              const progress = Math.min(100, (portfolio.totalInvestedCLP / milestone.target) * 100);
+              const progress = Math.min(100, (portfolio.investedCLP / milestone.target) * 100);
               return (
                 <article key={milestone.target}>
                   <div><span>{milestone.label}</span><strong>{clp.format(milestone.target)}</strong></div>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
             </article>
             <article className={styles.statCard}>
               <span className={styles.statIcon}><Icon name="chart" /></span>
-              <div><p>Costo invertido total</p><strong>{clp.format(portfolio.totalInvestedCostBasisCLP)}</strong><small>Resultado acumulado {clp.format(portfolio.totalInvestedReturnCLP)} · BTC incluye costo estimado</small></div>
+              <div><p>Costo invertido Racional</p><strong>{clp.format(portfolio.investedCostBasisCLP)}</strong><small>Resultado acumulado Racional {clp.format(portfolio.totalReturnCLP)} · cripto excluido</small></div>
             </article>
           </section>
 
@@ -243,7 +243,7 @@ export default function DashboardPage() {
               <p className={styles.kicker}>Lectura Mirror</p>
               <h2>{primaryGap.ticker} continúa siendo la principal brecha del portafolio.</h2>
               <p>
-                Tu núcleo VOO representa {portfolio.assets.find((asset) => asset.ticker === 'VOO')?.weight.toFixed(1)}% y SMH {portfolio.assets.find((asset) => asset.ticker === 'SMH')?.weight.toFixed(1)}% dentro de Racional. Buda representa {portfolio.budaWeightTotalInvested.toFixed(1)}% del patrimonio total invertido y, por ahora, BTC/ETH permanecen fuera del motor de aportes hasta completar su estudio estratégico.
+                Tu núcleo VOO representa {portfolio.assets.find((asset) => asset.ticker === 'VOO')?.weight.toFixed(1)}% y SMH {portfolio.assets.find((asset) => asset.ticker === 'SMH')?.weight.toFixed(1)}% dentro de Racional. Buda se mantiene visible solo como posición temporal. BTC/ETH no alteran pesos objetivo, etapas, metas ni aportes de Mirror; cuando se ejecute su salida, el destino previsto del capital será Racional.
               </p>
             </div>
           </section>
@@ -252,10 +252,10 @@ export default function DashboardPage() {
 
       {active === 'portfolio' && (
         <section className={styles.pageSection}>
-          <div className={styles.pageTitle}><p className={styles.kicker}>Portafolio</p><h2>Posiciones por plataforma</h2><span>Racional mantiene su estrategia 60/20/15/5; Buda se muestra como exposición cripto independiente.</span></div>
+          <div className={styles.pageTitle}><p className={styles.kicker}>Portafolio</p><h2>Racional como cartera estratégica</h2><span>El 60/20/15/5, las metas y las decisiones de Mirror se calculan solo con Racional. Buda se muestra como posición temporal informativa.</span></div>
           <div className={styles.platformSectionHead}>
             <div><p className={styles.kicker}>Racional</p><h3>Cartera principal</h3></div>
-            <span>{clp.format(portfolio.investedCLP)} · {portfolio.racionalWeightTotalInvested.toFixed(1)}% del total invertido</span>
+            <span>{clp.format(portfolio.investedCLP)} · 100% del patrimonio estratégico</span>
           </div>
           <div className={styles.portfolioTable}>
             <div className={styles.tableHead}><span>Activo</span><span>Precio / costo</span><span>Valor</span><span>Resultado</span><span>Asignación</span></div>
@@ -283,7 +283,7 @@ export default function DashboardPage() {
 
           <div className={styles.platformSectionHead}>
             <div><p className={styles.kicker}>Buda</p><h3>Cripto existente</h3></div>
-            <span>{clp.format(portfolio.cryptoInvestedCLP)} · {portfolio.budaWeightTotalInvested.toFixed(1)}% del total invertido</span>
+            <span>{clp.format(portfolio.cryptoInvestedCLP)} · temporal · fuera de estrategia</span>
           </div>
 
           <div className={styles.portfolioTable}>
